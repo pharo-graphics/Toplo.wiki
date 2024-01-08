@@ -19,6 +19,7 @@ Toplo will add 2 new phases to this list, between the Drawing Validation and Lay
 
 These two phases are added to a space when an element requests the installation of a new skin for the first time.
 
+
 # How StyleSheets works?
 
 Each graphic element has a skin manager. The role of this manager is to install skins on the graphic element, i.e. to update the element's properties according to its state. Graphic element states are divided into three categories:
@@ -42,3 +43,34 @@ Each graphic element stores its tokens and stamps in a *store* (**ToStyleStore**
 * When a graphic element is asked if it contains a token (using its key), it will look for it in its own store. If its store doesn't contain the token, it will ask its parent's store (and so on, all the way back to the root element). If it doesn't found it, it will raised an exception. When a graphical element is asked if it contains a stamp, it will only look in its own store.
 * A stamp, unlike a token, can be used as a selector by a theme's style rules.
 
+
+# How theme works?
+
+A theme can be applied to a space to quickly modify the appearance of the graphic elements it contains. A theme contains a variant, a list of editable properties and style rules.
+Editable properties are a list of properties that the theme allows you to modify; an editable property is not necessarily a property of a graphic element. There are two types of editable property:
+
+* **Feature:** when the property has the same name in the theme as in the API of the graphic element (e.g. width, height, layout, label, geometry, etc.). In this case, the writer uses the graphic element's API to update the graphic appearance.
+* **Pseudo:** When the property in the theme does not correspond to a property in the graphic element (e.g. background-color, border-with-builder, label-text-background, etc.). Pseudos can be used to modify a widget's child elements directly at widget level, or to access properties not present in the graphical element API in the form of a facade (e.g. change text color).
+
+Theme variants allow you to change the values of certain tokens in the space's root element. When a theme is applied to a space, the root element of the space receives from the theme a list of all tokens used in the theme. Theme variants can be used to change the value of some theme tokens, for example the tokens used for the colors, making it easy to create a *light* theme and a *dark* theme.
+
+A style rule is an association between a selector and one or more writers. A rule can only be applied to a graphic element if the rule's selector corresponds to the graphic element. There are 5 types of selector, and they can be combined with different operators. The five selector types are:
+
+* **Any:** Selects any element.
+* **Action:** Evaluates a *block closure* with the graphic element as argument. If the block returns true, then the element is selected, otherwise it is not.
+* **Type:** Used to test whether the graphic element is an object of a given class. For example, it can check that the graphic element is a **ToButton**.
+* **Id:** Selects graphic elements according to their *id*. The id is a BlElement's property.
+* **Stamp:** Checks that the graphic element has a stamp with a given key.
+
+Selectors can be combined with each other using different operators. There are 6 different operators:
+
+* **Not:** Negates the selection.
+* **And:** Boolean combination of *and* between two selectors.
+* **Or:** Boolean *or* combination between two selectors.
+* **Child:** Used to apply a selector to the graphic element's children. It is possible to set a child depth level.
+* **Parent:** Allows you to apply a selector to the graphic element's parent. It is possible to set a parent depth level.
+* **Sibling:** Allows you to apply a selector to graphic elements having the same parent as the graphic element.
+
+All selectors and combinations are interpreted by **ToSelectorInterpreter** each time a theme is installed on a space. If the selector "matches" with one of the graphic elements, the associated writers are installed on the element. By default, only the last writter per editable property and look event is installed for a given graphic element. You can force a rule to be applied using the *supplements* variable.
+
+Writers are **ToLookEventListeners**. They respond to look events. Writers modify the editable properties of each graphic element. Style rules and their associated writers are built by a *scripter* (**TToStyleRuleScripter**). To create a style rule, use the **#select:style:** method, with a selector for the rule as the first argument and a block closure that executes the associated writers as the second argument. The scripter has 8 differents methods for creating writers:
