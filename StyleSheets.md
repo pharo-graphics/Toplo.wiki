@@ -39,6 +39,6 @@ There are two ways to install a new skin for a graphic element. It's possible to
 
 Each graphic element stores its tokens and stamps in a *store* (**ToStyleStore**). Tokens and stamps are key-value associations. They can be accessed by the element's writers. There are two differences between tokens and stamps:
 
-* When a graphic element is asked if it contains a token (using its key), it will look for it in its own store. If its store doesn't contain the token, it will ask its parent's store (and so on, all the way back to the root element). If it doesn't found it, it will raised an exception. When a graphical element is asked if ti contains a stamp, it will only look in its own store.
+* When a graphic element is asked if it contains a token (using its key), it will look for it in its own store. If its store doesn't contain the token, it will ask its parent's store (and so on, all the way back to the root element). If it doesn't found it, it will raised an exception. When a graphical element is asked if it contains a stamp, it will only look in its own store.
 * A stamp, unlike a token, can be used as a selector by a theme's style rules.
 
