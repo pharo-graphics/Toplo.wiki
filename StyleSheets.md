@@ -1,4 +1,4 @@
-# How Bloc works
+# How Bloc works?
 
 A graphic element (**BlElement**) has properties such as its color, a transformation matrix, a border value, layout rules and so on. If the graphic element is a text, it can have a font-name, font-size, ... A graphic element can be animated, i.e. its properties can be modified with time based events. A graphic element can have *event handlers* that enable the element to react according to events (e.g. adding a new element inside the graphic element, clicking on it with the mouse, etc.). A graphic element can contain other graphic elements. To display a graphic element on the screen, it must be added to a *space* (**BlSpace**).
 
