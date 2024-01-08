@@ -74,3 +74,12 @@ Selectors can be combined with each other using different operators. There are 6
 All selectors and combinations are interpreted by **ToSelectorInterpreter** each time a theme is installed on a space. If the selector "matches" with one of the graphic elements, the associated writers are installed on the element. By default, only the last writter per editable property and look event is installed for a given graphic element. You can force a rule to be applied using the *supplements* variable.
 
 Writers are **ToLookEventListeners**. They respond to look events. Writers modify the editable properties of each graphic element. Style rules and their associated writers are built by a *scripter* (**TToStyleRuleScripter**). To create a style rule, use the **#select:style:** method, with a selector for the rule as the first argument and a block closure that executes the associated writers as the second argument. The scripter has 8 differents methods for creating writers:
+
+**#do:** - Executes a block with the element selected when the skin is installed as argument.
+**#when:do:** - Executes a block with the selected element as argument for a given look event.
+**#write:with:** - Modifies an editable property with the given value.
+**#write:whitAll:** - Modifies a list of editables properties with the given values.
+**#when:write:with:** - Modifies an editable property with the given value for a given look event.
+**#when:write:with:animation:** - Modifies an editable property with the given value and associated animation for a given look event.
+**#supplement:with:** - Forces the modification of an editable property with the given value.
+**#when:supplement:with:** - Forces the modification of an editable property with the given value for a given look event.
