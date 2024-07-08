@@ -1,4 +1,4 @@
-Install the stable version of Toplo in current stable [Pharo](https://www.pharo.org) with:
+Load Toplo master branch in current stable [Pharo](https://www.pharo.org) with:
 
 ```Smalltalk
 EpMonitor disableDuring: [
@@ -12,10 +12,8 @@ EpMonitor disableDuring: [
 ]
 ```
 
-Add Toplo to your project Baseline with:
+Add this project to your Baseline with:
 
 ```Smalltalk
-spec baseline: 'Toplo' with: [ spec repository: 'github://pharo-graphics/Toplo:master/src' ].
+spec baseline: 'Toplo' with: [ spec repository: 'github://pharo-graphics/Toplo:v0.1.0/src' ].
 ```
-
-Replace `master` with `dev` to work on the branch for development.
