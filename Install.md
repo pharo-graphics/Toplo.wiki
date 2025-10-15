@@ -11,5 +11,5 @@ EpMonitor disableDuring: [
 Add this project to your Baseline with:
 
 ```Smalltalk
-spec baseline: 'Toplo' with: [ spec repository: 'github://pharo-graphics/Toplo:v0.6.0/src' ].
+spec baseline: 'Toplo' with: [ spec repository: 'github://pharo-graphics/Toplo:v0.7.0/src' ].
 ```
